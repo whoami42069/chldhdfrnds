@@ -1,0 +1,487 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Quicksand:wght@300;400;500;600&display=swap');
+
+/* ─── Reset & Base ─── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --cream:        #fdf6ec;
+  --cream-dark:   #f5e9d4;
+  --coral:        #e8856a;
+  --peach:        #f4a87c;
+  --peach-light:  #fdd5b8;
+  --sky:          #a8d4e6;
+  --sky-light:    #d6edf7;
+  --sky-dark:     #6fb8d8;
+  --warm-brown:   #7a5c48;
+  --soft-brown:   #b08060;
+  --text-main:    #4a3728;
+  --text-soft:    #8c6a55;
+  --white-warm:   #fffdf9;
+  --shadow-warm:  rgba(122, 92, 72, 0.18);
+  --shadow-card:  rgba(100, 70, 50, 0.14);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 400;
+  background-color: var(--cream);
+  color: var(--text-main);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ─── Keyframes ─── */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  15% {
+    transform: scale(1.35);
+  }
+  30% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.2);
+  }
+  60% {
+    transform: scale(1);
+  }
+}
+
+@keyframes floatSoft {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-6px); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+/* ─── Header ─── */
+header {
+  background-color: var(--white-warm);
+  border-bottom: 2px solid var(--peach-light);
+  padding: 1rem 1.5rem;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 16px var(--shadow-warm);
+}
+
+header h1,
+header .site-title {
+  font-family: 'Caveat', cursive;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 700;
+  color: var(--coral);
+  letter-spacing: 0.5px;
+  background: linear-gradient(
+    90deg,
+    var(--coral) 0%,
+    var(--peach) 40%,
+    var(--sky-dark) 80%,
+    var(--coral) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 6s linear infinite;
+}
+
+header nav {
+  margin-top: 0.4rem;
+}
+
+header nav a {
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--soft-brown);
+  text-decoration: none;
+  margin: 0 0.75rem;
+  letter-spacing: 0.4px;
+  transition: color 0.2s ease;
+}
+
+header nav a:hover {
+  color: var(--coral);
+}
+
+/* ─── Hero ─── */
+.hero {
+  min-height: 62vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4rem 1.5rem 3.5rem;
+  background: linear-gradient(
+    160deg,
+    #fdf0e0 0%,
+    #fce8d4 25%,
+    #d6edf7 65%,
+    #e8f5fc 100%
+  );
+  position: relative;
+  overflow: hidden;
+}
+
+/* Soft texture dots */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(232,133,106,0.10) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
+}
+
+.hero h2,
+.hero .hero-heading {
+  font-family: 'Caveat', cursive;
+  font-size: clamp(2.6rem, 7vw, 5rem);
+  font-weight: 700;
+  color: var(--warm-brown);
+  line-height: 1.15;
+  margin-bottom: 1rem;
+  position: relative;
+  animation: fadeInUp 0.8s ease both;
+}
+
+.hero p,
+.hero .hero-subtitle {
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 500;
+  font-size: clamp(1rem, 2.4vw, 1.25rem);
+  color: var(--text-soft);
+  max-width: 520px;
+  margin: 0 auto 2rem;
+  position: relative;
+  animation: fadeInUp 0.8s 0.2s ease both;
+  opacity: 0;
+  animation-fill-mode: forwards;
+}
+
+.hero .hero-cta {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--coral), var(--peach));
+  color: var(--white-warm);
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 0.75rem 2.25rem;
+  border-radius: 50px;
+  text-decoration: none;
+  box-shadow: 0 4px 18px rgba(232, 133, 106, 0.38);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  animation: fadeInUp 0.8s 0.4s ease both;
+  opacity: 0;
+  animation-fill-mode: forwards;
+  position: relative;
+}
+
+.hero .hero-cta:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 8px 28px rgba(232, 133, 106, 0.48);
+}
+
+/* ─── Section Shared ─── */
+section {
+  padding: 3.5rem 1.5rem;
+}
+
+section h2,
+.section-title {
+  font-family: 'Caveat', cursive;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  color: var(--warm-brown);
+  text-align: center;
+  margin-bottom: 0.4rem;
+}
+
+.section-subtitle {
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 500;
+  font-size: 1rem;
+  color: var(--text-soft);
+  text-align: center;
+  margin-bottom: 2.8rem;
+}
+
+/* ─── Memories Section ─── */
+.memories {
+  background-color: var(--cream-dark);
+  position: relative;
+}
+
+.memories::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--peach-light), var(--coral), var(--sky), var(--peach-light));
+  background-size: 200% 100%;
+  animation: shimmer 4s linear infinite;
+}
+
+/* ─── Memory Grid ─── */
+.memory-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ─── Memory Card (Polaroid Style) ─── */
+.memory-card {
+  background: var(--white-warm);
+  border-radius: 4px;
+  padding: 1.5rem 1.5rem 2rem;
+  box-shadow:
+    0 2px 8px var(--shadow-card),
+    0 8px 24px rgba(100, 70, 50, 0.10),
+    2px 4px 0px rgba(232, 133, 106, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.7rem;
+  position: relative;
+  cursor: default;
+  /* Polaroid tilt — alternates via nth-child */
+  transform: rotate(-1.8deg);
+  transition:
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.3s ease;
+  animation: fadeInUp 0.65s ease both;
+  opacity: 0;
+  animation-fill-mode: forwards;
+}
+
+/* Stagger card animations */
+.memory-card:nth-child(1) { animation-delay: 0.05s; transform: rotate(-1.8deg); }
+.memory-card:nth-child(2) { animation-delay: 0.15s; transform: rotate(1.5deg);  }
+.memory-card:nth-child(3) { animation-delay: 0.25s; transform: rotate(-1.2deg); }
+.memory-card:nth-child(4) { animation-delay: 0.35s; transform: rotate(2.1deg);  }
+.memory-card:nth-child(5) { animation-delay: 0.45s; transform: rotate(-0.9deg); }
+.memory-card:nth-child(6) { animation-delay: 0.55s; transform: rotate(1.7deg);  }
+.memory-card:nth-child(7) { animation-delay: 0.65s; transform: rotate(-2.2deg); }
+.memory-card:nth-child(8) { animation-delay: 0.75s; transform: rotate(1.0deg);  }
+.memory-card:nth-child(9) { animation-delay: 0.85s; transform: rotate(-1.5deg); }
+
+/* Tape strip at top */
+.memory-card::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 56px;
+  height: 20px;
+  background: rgba(244, 168, 124, 0.38);
+  border-radius: 2px;
+  backdrop-filter: blur(2px);
+}
+
+.memory-card:hover {
+  transform: rotate(0deg) translateY(-8px) scale(1.03) !important;
+  box-shadow:
+    0 6px 20px rgba(100, 70, 50, 0.16),
+    0 18px 40px rgba(100, 70, 50, 0.13);
+}
+
+.memory-card .memory-emoji {
+  font-size: 2.6rem;
+  line-height: 1;
+  animation: floatSoft 4s ease-in-out infinite;
+}
+
+/* Stagger float animations on emojis */
+.memory-card:nth-child(even) .memory-emoji {
+  animation-delay: 1.2s;
+}
+.memory-card:nth-child(3n) .memory-emoji {
+  animation-delay: 2.4s;
+}
+
+.memory-card .memory-title {
+  font-family: 'Caveat', cursive;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--warm-brown);
+  line-height: 1.2;
+}
+
+.memory-card .memory-description {
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 400;
+  font-size: 0.92rem;
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+
+/* Bottom colored strip — polaroid feel */
+.memory-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 6px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(90deg, var(--peach-light), var(--sky-light));
+}
+
+/* ─── Game Section ─── */
+.game-section {
+  background: linear-gradient(150deg, var(--sky-light) 0%, var(--cream) 60%, var(--peach-light) 100%);
+  text-align: center;
+}
+
+#game-container {
+  max-width: 680px;
+  margin: 0 auto;
+  background: var(--white-warm);
+  border-radius: 18px;
+  padding: 2.5rem 2rem;
+  box-shadow:
+    0 4px 20px var(--shadow-warm),
+    inset 0 1px 0 rgba(255,255,255,0.9);
+  border: 2px solid var(--peach-light);
+  position: relative;
+}
+
+#game-container::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--peach-light), var(--sky-light), var(--peach-light));
+  z-index: -1;
+}
+
+/* ─── Footer ─── */
+footer {
+  background-color: var(--warm-brown);
+  color: var(--cream);
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+footer::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--coral), var(--peach), var(--sky), var(--coral));
+}
+
+footer p {
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--peach-light);
+  line-height: 1.8;
+}
+
+footer .footer-title {
+  font-family: 'Caveat', cursive;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--peach);
+  margin-bottom: 0.4rem;
+}
+
+footer .heart {
+  display: inline-block;
+  color: var(--coral);
+  font-size: 1.3em;
+  animation: heartbeat 1.8s ease-in-out infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+
+footer .footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 1.2rem;
+}
+
+footer .footer-links a {
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--sky-light);
+  text-decoration: none;
+  letter-spacing: 0.3px;
+  transition: color 0.2s ease;
+}
+
+footer .footer-links a:hover {
+  color: var(--peach);
+}
+
+/* ─── Responsive: Tablet (≥ 640px) ─── */
+@media (min-width: 640px) {
+  .memory-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.4rem;
+  }
+
+  section {
+    padding: 4.5rem 2.5rem;
+  }
+}
+
+/* ─── Responsive: Desktop (≥ 1024px) ─── */
+@media (min-width: 1024px) {
+  .memory-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.8rem;
+  }
+
+  section {
+    padding: 5rem 3rem;
+  }
+
+  .hero {
+    padding: 5.5rem 3rem 5rem;
+  }
+}
+
+/* ─── Reduced Motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
