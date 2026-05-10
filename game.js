@@ -4,34 +4,50 @@
 
   container.style.position = 'relative';
   container.style.userSelect = 'none';
-  container.style.fontFamily = 'sans-serif';
+  container.style.fontFamily = "'Orbitron', 'Share Tech Mono', monospace";
 
   const canvas = document.createElement('canvas');
   canvas.style.display = 'block';
   canvas.style.borderRadius = '12px';
-  canvas.style.background = '#fef9c3';
+  canvas.style.background = '#0a0014';
   container.appendChild(canvas);
+
+  // Inject Orbitron from Google Fonts if not already present
+  if (!document.getElementById('cyberpunk-font')) {
+    const link = document.createElement('link');
+    link.id = 'cyberpunk-font';
+    link.rel = 'stylesheet';
+    link.href = 'https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&display=swap';
+    document.head.appendChild(link);
+  }
 
   const overlay = document.createElement('div');
   overlay.style.cssText = `
     position:absolute;top:0;left:0;width:100%;height:100%;
     display:flex;flex-direction:column;align-items:center;justify-content:center;
-    background:rgba(255,255,255,0.82);border-radius:12px;
+    background:rgba(10,0,20,0.85);border-radius:12px;
+    border:2px solid #00ffff;
+    box-shadow:0 0 24px rgba(0,255,255,0.35),0 0 60px rgba(0,255,255,0.12);
   `;
   container.appendChild(overlay);
 
   const titleEl = document.createElement('div');
-  titleEl.style.cssText = 'font-size:2rem;font-weight:800;color:#f59e0b;margin-bottom:8px;text-align:center;';
+  titleEl.style.cssText = `font-size:2rem;font-weight:800;color:#ff00ff;margin-bottom:8px;text-align:center;
+    font-family:'Orbitron','Share Tech Mono',monospace;
+    text-shadow:0 0 12px rgba(255,0,255,0.9),0 0 30px rgba(255,0,255,0.4);`;
 
   const subEl = document.createElement('div');
-  subEl.style.cssText = 'font-size:1rem;color:#555;margin-bottom:24px;text-align:center;max-width:320px;';
+  subEl.style.cssText = `font-size:1rem;color:rgba(0,255,255,0.5);margin-bottom:24px;text-align:center;max-width:320px;
+    font-family:'Orbitron','Share Tech Mono',monospace;`;
 
   const btn = document.createElement('button');
   btn.style.cssText = `
     padding:12px 36px;font-size:1.1rem;font-weight:700;
-    background:#f59e0b;color:#fff;border:none;border-radius:999px;
-    cursor:pointer;box-shadow:0 4px 14px rgba(245,158,11,.4);
+    background:#ff00ff;color:#0a0014;border:none;border-radius:999px;
+    cursor:pointer;
+    box-shadow:0 0 20px rgba(255,0,255,0.6),0 0 40px rgba(255,0,255,0.3);
     transition:transform .1s;
+    font-family:'Orbitron','Share Tech Mono',monospace;
   `;
   btn.addEventListener('mouseenter', () => (btn.style.transform = 'scale(1.06)'));
   btn.addEventListener('mouseleave', () => (btn.style.transform = 'scale(1)'));
@@ -179,21 +195,53 @@
   }
 
   function drawBackground() {
-    ctx.fillStyle = '#fef9c3';
+    // Dark cyberpunk base
+    ctx.fillStyle = '#0a0014';
     ctx.fillRect(0, 0, W, H);
-    const colors = ['#fde68a', '#fcd34d', '#fde68a'];
-    for (let i = 0; i < 3; i++) {
-      ctx.fillStyle = colors[i % colors.length];
+
+    // Perspective grid lines converging toward top-center vanishing point
+    const vpX = W / 2;
+    const vpY = H * 0.18; // vanishing point near top
+    const numLines = 10;
+
+    ctx.save();
+    ctx.lineWidth = 0.8;
+
+    // Vertical perspective lines (magenta, faint)
+    ctx.globalAlpha = 0.18;
+    ctx.strokeStyle = '#ff00ff';
+    for (let i = 0; i <= numLines; i++) {
+      const t = i / numLines;
+      const bottomX = t * W;
       ctx.beginPath();
-      ctx.arc(80 + i * 220, H - 10, 180, 0, Math.PI, true);
-      ctx.fill();
+      ctx.moveTo(vpX + (bottomX - vpX) * 0.05, vpY);
+      ctx.lineTo(bottomX, H);
+      ctx.stroke();
     }
+
+    // Horizontal scanlines across the bottom half (cyan, faint)
+    ctx.strokeStyle = '#00ffff';
+    ctx.globalAlpha = 0.12;
+    const horizCount = 8;
+    for (let i = 0; i <= horizCount; i++) {
+      // Lines compress toward the vanishing point (perspective spacing)
+      const t = i / horizCount;
+      const y = vpY + (H - vpY) * Math.pow(t, 1.7);
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(W, y);
+      ctx.stroke();
+    }
+
+    ctx.restore();
   }
 
   function drawHUD() {
     ctx.save();
-    ctx.fillStyle = '#92400e';
-    ctx.font = 'bold 18px sans-serif';
+    ctx.shadowColor = '#00ffff';
+    ctx.shadowBlur = 10;
+    ctx.fillStyle = '#00ffff';
+    ctx.font = 'bold 18px Orbitron, "Share Tech Mono", monospace';
     ctx.textAlign = 'left';
     ctx.fillText('Score: ' + score, 12, 28);
     ctx.textAlign = 'right';
@@ -206,6 +254,8 @@
     ctx.font = PLAYER_SIZE + 'px serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
+    ctx.shadowColor = '#00ffff';
+    ctx.shadowBlur = 14;
     ctx.fillText('😊', player.x, player.y);
     ctx.restore();
   }
@@ -218,6 +268,9 @@
     for (const it of items) {
       ctx.save();
       ctx.translate(it.x + Math.sin(it.wobble) * 5, it.y);
+      // Glow color: neon red for bad, neon green for good
+      ctx.shadowColor = it.bad ? '#ff003c' : '#39ff14';
+      ctx.shadowBlur = 16;
       ctx.fillText(it.emoji, 0, 0);
       ctx.restore();
     }
@@ -229,10 +282,18 @@
     for (const f of floaters) {
       const alpha = Math.min(1, f.life * 2.2);
       ctx.globalAlpha = alpha;
-      ctx.font = 'bold 18px sans-serif';
+      ctx.font = 'bold 18px Orbitron, "Share Tech Mono", monospace';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillStyle = f.bad ? '#ef4444' : '#16a34a';
+      if (f.bad) {
+        ctx.fillStyle = '#ff003c';
+        ctx.shadowColor = '#ff003c';
+        ctx.shadowBlur = 12;
+      } else {
+        ctx.fillStyle = '#00ffff';
+        ctx.shadowColor = '#00ffff';
+        ctx.shadowBlur = 12;
+      }
       ctx.fillText(f.text, f.x, f.y);
     }
     ctx.restore();
@@ -242,6 +303,8 @@
     ctx.save();
     ctx.font = '18px serif';
     ctx.textBaseline = 'middle';
+    ctx.shadowColor = '#ff00ff';
+    ctx.shadowBlur = 10;
     for (let i = 0; i < MAX_MISSES; i++) {
       ctx.globalAlpha = i < misses ? 0.25 : 1;
       ctx.fillText('💛', W / 2 - ((MAX_MISSES - 1) / 2) * 22 + i * 22, 24);
@@ -343,7 +406,7 @@
     resizeTimer = setTimeout(() => {
       resize();
       if (state === 'idle' || state === 'gameover') {
-        ctx.fillStyle = '#fef9c3';
+        ctx.fillStyle = '#0a0014';
         ctx.fillRect(0, 0, W, H);
       }
     }, 120);
@@ -352,8 +415,10 @@
   resize();
   showOverlay('idle');
 
-  ctx.fillStyle = '#fef9c3';
+  ctx.fillStyle = '#0a0014';
   ctx.fillRect(0, 0, W, H);
+  ctx.shadowColor = '#00ffff';
+  ctx.shadowBlur = 16;
   ctx.font = 'bold 28px serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
